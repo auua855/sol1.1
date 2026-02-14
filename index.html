@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -16,13 +17,15 @@
             -webkit-user-select: none;
             color: white;
         }
+
         canvas {
             display: block;
             margin: 0 auto;
             background-color: #5d4037;
-            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
             cursor: crosshair;
         }
+
         #ui-layer {
             position: absolute;
             top: 0;
@@ -36,22 +39,29 @@
             padding: 20px;
             box-sizing: border-box;
         }
+
         .top-info {
             pointer-events: none;
         }
+
         .score {
             font-size: 24px;
             font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
         }
-        #level-display, #power-display {
+
+        #level-display,
+        #power-display {
             color: #f1c40f;
             font-size: 20px;
             font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
             margin-top: 5px;
         }
-        #power-display { color: #e74c3c; }
+
+        #power-display {
+            color: #e74c3c;
+        }
 
         /* ボタン類 */
         button.action-btn {
@@ -67,10 +77,12 @@
             margin: 10px;
             pointer-events: auto;
         }
+
         button.action-btn:active {
             transform: translateY(5px);
             box-shadow: none;
         }
+
         button.sub-btn {
             background: #3498db;
             box-shadow: 0 5px 0 #2980b9;
@@ -79,7 +91,10 @@
         }
 
         /* 画面コンテナ */
-        #start-screen, #game-over-screen, #pause-screen, #practice-config-screen {
+        #start-screen,
+        #game-over-screen,
+        #pause-screen,
+        #practice-config-screen {
             position: absolute;
             top: 0;
             left: 0;
@@ -93,7 +108,7 @@
             z-index: 10;
             pointer-events: auto;
         }
-        
+
         /* ポーズボタン */
         #pauseButton {
             pointer-events: auto;
@@ -112,6 +127,7 @@
             left: 20px;
             z-index: 20;
         }
+
         /* プラクティス終了ボタン */
         #quitPracticeButton {
             pointer-events: auto;
@@ -138,14 +154,17 @@
             margin: 10px 0;
             font-size: 18px;
         }
+
         .config-label {
             flex: 1;
             text-align: left;
         }
+
         .config-value {
             flex: 1;
             text-align: right;
         }
+
         .toggle-btn {
             background: #34495e;
             border: 1px solid #7f8c8d;
@@ -155,6 +174,7 @@
             cursor: pointer;
             min-width: 100px;
         }
+
         input[type="number"] {
             width: 80px;
             padding: 5px;
@@ -164,9 +184,22 @@
             border: none;
         }
 
-        h1 { font-size: 40px; margin-bottom: 20px; color: #f1c40f; text-shadow: 3px 3px 0 #d35400; }
-        h2 { font-size: 28px; margin-bottom: 20px; color: #3498db; }
-        .hidden { display: none !important; }
+        h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            color: #f1c40f;
+            text-shadow: 3px 3px 0 #d35400;
+        }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #3498db;
+        }
+
+        .hidden {
+            display: none !important;
+        }
     </style>
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="icon-192.png">
@@ -184,6 +217,7 @@
         }
     </script>
 </head>
+
 <body>
 
     <canvas id="gameCanvas"></canvas>
@@ -209,7 +243,7 @@
     <!-- プラクティス設定画面 -->
     <div id="practice-config-screen" class="hidden">
         <h2>プラクティス設定</h2>
-        
+
         <div class="config-row">
             <span class="config-label">ステージ</span>
             <div class="config-value">
@@ -275,7 +309,7 @@
                 osc.type = 'square';
                 osc.frequency.setValueAtTime(150, t);
                 osc.frequency.exponentialRampToValueAtTime(50, t + 0.1);
-                gain.gain.setValueAtTime(0.05, t); 
+                gain.gain.setValueAtTime(0.05, t);
                 gain.gain.exponentialRampToValueAtTime(0.01, t + 0.1);
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
@@ -288,7 +322,7 @@
                 const bufferSize = this.ctx.sampleRate * 0.5;
                 const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
                 const data = buffer.getChannelData(0);
-                for (let i=0; i<bufferSize; i++) data[i] = Math.random()*2-1;
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
                 const noise = this.ctx.createBufferSource();
                 noise.buffer = buffer;
                 const gain = this.ctx.createGain();
@@ -296,7 +330,7 @@
                 filter.type = 'lowpass';
                 filter.frequency.value = 800;
                 gain.gain.setValueAtTime(0.3, t);
-                gain.gain.exponentialRampToValueAtTime(0.01, t+0.3);
+                gain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
                 noise.connect(filter);
                 filter.connect(gain);
                 gain.connect(this.ctx.destination);
@@ -309,13 +343,73 @@
                 const gain = this.ctx.createGain();
                 osc.type = 'sine';
                 osc.frequency.setValueAtTime(400, t);
-                osc.frequency.linearRampToValueAtTime(800, t+0.3);
+                osc.frequency.linearRampToValueAtTime(800, t + 0.3);
                 gain.gain.setValueAtTime(0.1, t);
-                gain.gain.linearRampToValueAtTime(0, t+0.3);
+                gain.gain.linearRampToValueAtTime(0, t + 0.3);
                 osc.connect(gain);
                 gain.connect(this.ctx.destination);
                 osc.start(t);
-                osc.stop(t+0.3);
+                osc.stop(t + 0.3);
+            }
+
+            // --- BGM ---
+            playBGM() {
+                if (!this.ctx || this.bgmInterval) return;
+                this.bgmTime = this.ctx.currentTime;
+                this.noteIndex = 0;
+
+                // 暗めのコード進行 (Am -> F -> G -> Em) のアルペジオ
+                const sequence = [
+                    [220, 261.63, 329.63], // Am
+                    [174.61, 220, 261.63], // F
+                    [196, 246.94, 293.66], // G
+                    [164.81, 196, 246.94]  // Em
+                ];
+
+                const playNote = () => {
+                    const chordIndex = Math.floor(this.noteIndex / 4) % 4;
+                    const noteInChord = this.noteIndex % 3; // コード内の音（ルート、3rd、5th）
+
+                    const freq = sequence[chordIndex][noteInChord];
+
+                    // ベース音（コードのルートをオクターブ下で）
+                    if (this.noteIndex % 4 === 0) {
+                        const bassOsc = this.ctx.createOscillator();
+                        const bassGain = this.ctx.createGain();
+                        bassOsc.type = 'triangle';
+                        bassOsc.frequency.value = sequence[chordIndex][0] / 2;
+                        bassGain.gain.setValueAtTime(0.08, this.ctx.currentTime);
+                        bassGain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 1.8);
+                        bassOsc.connect(bassGain);
+                        bassGain.connect(this.ctx.destination);
+                        bassOsc.start();
+                        bassOsc.stop(this.ctx.currentTime + 2.0);
+                    }
+
+                    // アルペジオ
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+                    gain.gain.setValueAtTime(0.03, this.ctx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.8);
+
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start();
+                    osc.stop(this.ctx.currentTime + 1.0);
+
+                    this.noteIndex++;
+                };
+
+                this.bgmInterval = setInterval(playNote, 400); // テンポ（BPM換算でゆっくりめ）
+            }
+
+            stopBGM() {
+                if (this.bgmInterval) {
+                    clearInterval(this.bgmInterval);
+                    this.bgmInterval = null;
+                }
             }
         }
         const sound = new SoundManager();
@@ -324,13 +418,13 @@
         const CONFIG = {
             playerSpeed: 0.8,
             bulletSpeed: 15,
-            enemySpeedMin: 0.4, 
-            enemySpeedMax: 1.0, 
+            enemySpeedMin: 0.4,
+            enemySpeedMax: 1.0,
             spawnRate: 10,
             particleCount: 25,
-            drag: 0.96,
-            gravity: 0.4,
-            bossScoreThreshold: 100000, 
+            drag: 0.98,
+            gravity: 0.1,
+            bossScoreThreshold: 100000,
             baseBossHp: 200,
             bossScore: 50000,
             bgPatternHeight: 800
@@ -376,8 +470,8 @@
         let nextBossScore = CONFIG.bossScoreThreshold;
         let bossActive = false;
         let bgOffset = 0;
-        let stageLevel = 1; 
-        let enemyHpMultiplier = 1; 
+        let stageLevel = 1;
+        let enemyHpMultiplier = 1;
         let enemySpawnCounter = 0;
 
         // プラクティス用設定
@@ -418,18 +512,18 @@
 
         canvas.addEventListener('mousemove', updateInput);
         canvas.addEventListener('touchmove', (e) => { e.preventDefault(); updateInput(e); }, { passive: false });
-        
+
         const startFiring = (e) => {
             if (e.target.closest('#pauseButton') || e.target.closest('#quitPracticeButton')) return;
-            isFiring = true; 
+            isFiring = true;
             updateInput(e);
         };
         canvas.addEventListener('mousedown', startFiring);
         canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startFiring(e); }, { passive: false });
-        
-        const stopFiring = (e) => { 
-            if(e.type === 'touchend' || e.type === 'touchcancel') e.preventDefault();
-            isFiring = false; 
+
+        const stopFiring = (e) => {
+            if (e.type === 'touchend' || e.type === 'touchcancel') e.preventDefault();
+            isFiring = false;
         };
         canvas.addEventListener('mouseup', stopFiring);
         canvas.addEventListener('mouseleave', stopFiring);
@@ -461,26 +555,26 @@
                 const drawBuildings = (startX, isLeft) => {
                     let y = 0;
                     while (y < c.height) {
-                        const h = Math.random() * 50 + 40; 
-                        const w = Math.random() * 30 + 30; 
+                        const h = Math.random() * 50 + 40;
+                        const w = Math.random() * 30 + 30;
                         const color = buildColors[Math.floor(Math.random() * buildColors.length)];
                         const x = isLeft ? startX : startX - w;
-                        
+
                         cx.fillStyle = color;
                         cx.fillRect(x, y, w, h);
-                        cx.fillStyle = '#bdc3c7'; 
+                        cx.fillStyle = '#bdc3c7';
                         cx.fillRect(x, y, w, 5);
                         cx.fillStyle = 'rgba(255, 255, 255, 0.3)';
-                        
+
                         if (Math.random() > 0.5) {
                             cx.fillRect(x + 5, y + 10, w - 10, h - 15);
                         } else {
-                            for(let wy=y+10; wy<y+h-5; wy+=10) {
-                                cx.fillRect(x+5, wy, 5, 5);
-                                if(w > 20) cx.fillRect(x+15, wy, 5, 5);
+                            for (let wy = y + 10; wy < y + h - 5; wy += 10) {
+                                cx.fillRect(x + 5, wy, 5, 5);
+                                if (w > 20) cx.fillRect(x + 15, wy, 5, 5);
                             }
                         }
-                        y += h + 2; 
+                        y += h + 2;
                     }
                 };
                 drawBuildings(0, true);
@@ -506,7 +600,7 @@
                 drawTrees(0, true);
                 drawTrees(0, false);
             }
-            
+
             const gradient = cx.createLinearGradient(0, 0, c.width, 0);
             gradient.addColorStop(0, 'rgba(0,0,0,0.4)');
             gradient.addColorStop(0.2, 'rgba(0,0,0,0)');
@@ -530,7 +624,7 @@
                 super(canvas.width / 2, canvas.height - 100, 20, '#3498db');
                 this.shootInterval = 6;
                 this.powerLevel = isPracticeMode ? practiceSettings.playerPower : 1;
-                this.cloneCount = 0; 
+                this.cloneCount = 0;
                 mouseX = this.x;
             }
             update() {
@@ -538,7 +632,7 @@
                 if (this.x < this.radius) this.x = this.radius;
                 if (this.x > canvas.width - this.radius) this.x = canvas.width - this.radius;
                 if (isFiring && frameCount % this.shootInterval === 0) this.shoot();
-                
+
                 if (this.powerLevel >= 3) this.color = '#9b59b6';
                 else if (this.powerLevel > 1) this.color = '#3498db';
             }
@@ -546,17 +640,17 @@
                 const positions = [];
                 if (this.cloneCount >= 2) {
                     if (this.cloneCount === 2) {
-                        positions.push({x: -40, y: 40}); positions.push({x: 40, y: 40});
+                        positions.push({ x: -40, y: 40 }); positions.push({ x: 40, y: 40 });
                     } else {
-                        positions.push({x: -40, y: -40}); positions.push({x: 40, y: -40});  
-                        positions.push({x: -40, y: 40}); positions.push({x: 40, y: 40});   
+                        positions.push({ x: -40, y: -40 }); positions.push({ x: 40, y: -40 });
+                        positions.push({ x: -40, y: 40 }); positions.push({ x: 40, y: 40 });
                     }
                 }
                 if (this.cloneCount >= 6) {
-                    const extraCount = Math.min(this.cloneCount, 9) - 4; 
+                    const extraCount = Math.min(this.cloneCount, 9) - 4;
                     for (let i = 0; i < extraCount / 2; i++) {
                         const offsetX = 80 + (i * 40);
-                        positions.push({x: -offsetX, y: 0}); positions.push({x: offsetX, y: 0});
+                        positions.push({ x: -offsetX, y: 0 }); positions.push({ x: offsetX, y: 0 });
                     }
                 }
                 return positions;
@@ -575,7 +669,7 @@
                 ctx.translate(x, y);
                 if (isClone) ctx.scale(0.7, 0.7);
                 ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 10;
-                ctx.fillStyle = this.powerLevel >= 3 ? '#8e44ad' : '#2980b9'; 
+                ctx.fillStyle = this.powerLevel >= 3 ? '#8e44ad' : '#2980b9';
                 ctx.beginPath(); ctx.roundRect(-15, -10, 30, 25, 5); ctx.fill();
                 ctx.fillStyle = this.color;
                 ctx.beginPath(); ctx.arc(0, -15, 18, Math.PI, 0); ctx.lineTo(18, -10); ctx.lineTo(-18, -10); ctx.fill();
@@ -588,17 +682,17 @@
                 ctx.restore();
             }
             shoot() {
-                const damage = this.powerLevel; 
-                let color = '#f1c40f'; 
-                if (this.powerLevel === 1.5) color = '#8e44ad'; 
-                if (this.powerLevel >= 3) color = '#e74c3c'; 
+                const damage = this.powerLevel;
+                let color = '#f1c40f';
+                if (this.powerLevel === 1.5) color = '#8e44ad';
+                if (this.powerLevel >= 3) color = '#e74c3c';
                 bullets.push(new Bullet(this.x - 18, this.y, -CONFIG.bulletSpeed, color, damage));
                 bullets.push(new Bullet(this.x + 18, this.y, -CONFIG.bulletSpeed, color, damage));
                 if (this.hasClones) {
                     const clones = this.getClonePositions();
                     clones.forEach(pos => {
-                         bullets.push(new Bullet(this.x + pos.x - 13, this.y + pos.y, -CONFIG.bulletSpeed, color, damage));
-                         bullets.push(new Bullet(this.x + pos.x + 13, this.y + pos.y, -CONFIG.bulletSpeed, color, damage));
+                        bullets.push(new Bullet(this.x + pos.x - 13, this.y + pos.y, -CONFIG.bulletSpeed, color, damage));
+                        bullets.push(new Bullet(this.x + pos.x + 13, this.y + pos.y, -CONFIG.bulletSpeed, color, damage));
                     });
                 }
                 sound.playShoot();
@@ -608,52 +702,52 @@
         class Enemy extends Entity {
             constructor(forceSpecial = false) {
                 const radius = 22;
-                const sideMargin = 90; 
+                const sideMargin = 90;
                 const safeWidth = canvas.width - (sideMargin * 2);
                 const x = Math.random() * safeWidth + sideMargin;
-                super(x, -50, radius, '#e74c3c'); 
+                super(x, -50, radius, '#e74c3c');
                 this.speedY = Math.random() * (CONFIG.enemySpeedMax - CONFIG.enemySpeedMin) + CONFIG.enemySpeedMin;
                 this.wobblePhase = Math.random() * Math.PI * 2;
                 this.wobbleSpeed = 0.05;
                 this.wobbleAmount = 1;
-                
+
                 if (isPracticeMode) {
                     this.maxHp = practiceSettings.enemyHp;
                 } else {
                     this.maxHp = 1 * enemyHpMultiplier;
                 }
                 this.hp = this.maxHp;
-                
+
                 this.isRare = false;
-                this.isSpecial = false; 
+                this.isSpecial = false;
 
                 if (isPracticeMode) {
                     if (practiceSettings.items && forceSpecial) {
                         this.isSpecial = true;
-                        this.color = '#ffffff'; 
+                        this.color = '#ffffff';
                         this.speedY = 0.5;
-                        this.maxHp *= 3; 
+                        this.maxHp *= 3;
                         this.hp = this.maxHp;
                     }
-                } 
+                }
                 else {
                     if (stageLevel >= 4 && (forceSpecial || Math.random() < 0.001)) {
                         this.isSpecial = true;
-                        this.color = '#ffffff'; 
+                        this.color = '#ffffff';
                         this.speedY = 0.5;
-                        this.maxHp *= 3; 
+                        this.maxHp *= 3;
                         this.hp = this.maxHp;
-                    } 
+                    }
                     else if (stageLevel >= 3 && Math.random() < 0.01) {
                         this.isRare = true;
-                        this.color = '#f1c40f'; 
-                        this.speedY = 1.0; 
-                        this.maxHp *= 3; 
+                        this.color = '#f1c40f';
+                        this.speedY = 1.0;
+                        this.maxHp *= 3;
                         this.hp = this.maxHp;
                     } else {
                         this.type = Math.random() > 0.5 ? 0 : 1;
                         if (this.type === 1) {
-                            this.color = '#27ae60'; 
+                            this.color = '#27ae60';
                             this.speedY += 0.3;
                         }
                     }
@@ -668,7 +762,7 @@
                 ctx.save();
                 ctx.translate(this.x, this.y);
                 ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 10; ctx.shadowOffsetY = 15;
-                
+
                 if (this.isSpecial) {
                     const alpha = 0.5 + Math.sin(frameCount * 0.2) * 0.5;
                     ctx.shadowBlur = 20;
@@ -686,8 +780,8 @@
                 ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(-20, -5, 40, 5);
                 ctx.fillStyle = 'white'; ctx.beginPath(); ctx.arc(-8, -10, 5, 0, Math.PI * 2); ctx.arc(8, -10, 5, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = 'black'; ctx.beginPath(); ctx.arc(-8, -10, 2, 0, Math.PI * 2); ctx.arc(8, -10, 2, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#2c3e50'; ctx.fillRect(-5, 5, 10, 25); 
-                
+                ctx.fillStyle = '#2c3e50'; ctx.fillRect(-5, 5, 10, 25);
+
                 if (this.hp < this.maxHp) {
                     ctx.fillStyle = 'rgba(255, 255, 255, 0.3)';
                     ctx.beginPath(); ctx.arc(0, 0, this.radius, 0, Math.PI * 2); ctx.fill();
@@ -707,7 +801,7 @@
                             else items.push(new Item(this.x, this.y, 'extra_clone'));
                         }
                     } else if (this.isRare) {
-                         items.push(new Item(this.x, this.y, 'clone'));
+                        items.push(new Item(this.x, this.y, 'clone'));
                     }
                     return true;
                 }
@@ -718,28 +812,28 @@
         class Boss extends Entity {
             constructor() {
                 super(canvas.width / 2, -150, 70, '#8e44ad');
-                this.speedY = 0.3; 
+                this.speedY = 0.3;
                 this.maxHp = CONFIG.baseBossHp * enemyHpMultiplier;
                 this.hp = this.maxHp;
-                this.scale = 3; 
+                this.scale = 3;
             }
             update() {
                 this.y += this.speedY;
                 if (this.y > canvas.height + 150) {
-                     this.markedForDeletion = true;
-                     bossActive = false;
+                    this.markedForDeletion = true;
+                    bossActive = false;
                 }
             }
             draw() {
                 ctx.save();
                 ctx.translate(this.x, this.y);
                 const barWidth = 120; const barHeight = 15; const hpPercent = this.hp / this.maxHp;
-                ctx.fillStyle = '#333'; ctx.fillRect(-barWidth/2, -110, barWidth, barHeight);
-                ctx.fillStyle = '#e74c3c'; ctx.fillRect(-barWidth/2, -110, barWidth * hpPercent, barHeight);
-                ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(-barWidth/2, -110, barWidth, barHeight);
+                ctx.fillStyle = '#333'; ctx.fillRect(-barWidth / 2, -110, barWidth, barHeight);
+                ctx.fillStyle = '#e74c3c'; ctx.fillRect(-barWidth / 2, -110, barWidth * hpPercent, barHeight);
+                ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.strokeRect(-barWidth / 2, -110, barWidth, barHeight);
                 ctx.fillStyle = 'white'; ctx.font = 'bold 24px Arial'; ctx.textAlign = 'center';
                 ctx.shadowColor = 'black'; ctx.shadowBlur = 4; ctx.fillText(Math.ceil(this.hp), 0, -120);
-                
+
                 ctx.scale(this.scale, this.scale);
                 ctx.shadowColor = 'rgba(0,0,0,0.5)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 5;
                 ctx.fillStyle = '#5b2c6f'; ctx.beginPath(); ctx.roundRect(-16, -10, 32, 28, 5); ctx.fill();
@@ -748,7 +842,7 @@
                 ctx.beginPath(); ctx.moveTo(0, -25); ctx.lineTo(5, -12); ctx.lineTo(-5, -12); ctx.fill();
                 ctx.fillStyle = '#f1c40f'; ctx.beginPath(); ctx.arc(-8, -10, 6, 0, Math.PI * 2); ctx.arc(8, -10, 6, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = 'black'; ctx.beginPath(); ctx.arc(-8, -10, 2, 0, Math.PI * 2); ctx.arc(8, -10, 2, 0, Math.PI * 2); ctx.fill();
-                ctx.fillStyle = '#2c3e50'; ctx.fillRect(-8, 5, 16, 30); 
+                ctx.fillStyle = '#2c3e50'; ctx.fillRect(-8, 5, 16, 30);
                 ctx.restore();
             }
             takeDamage(amount) {
@@ -773,7 +867,7 @@
             draw() {
                 ctx.save(); ctx.translate(this.x, this.y);
                 ctx.fillStyle = this.color; ctx.shadowColor = this.color; ctx.shadowBlur = 10;
-                ctx.fillRect(-this.width/2, -this.height/2, this.width, this.height);
+                ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
                 ctx.restore();
             }
         }
@@ -818,37 +912,37 @@
                 if (type === 'blast') {
                     // 既存の上へ吹き飛ぶ
                     const angle = (Math.random() * 0.8 + 1.1) * Math.PI;
-                    const speed = Math.random() * 12 + 8; 
-                    this.vx = Math.cos(angle) * speed; 
+                    const speed = (Math.random() * 12 + 8) * 0.5;
+                    this.vx = Math.cos(angle) * speed;
                     this.vy = Math.sin(angle) * speed;
-                    this.decay = Math.random() * 0.02 + 0.01;
+                    this.decay = (Math.random() * 0.02 + 0.01) * 0.5;
                 } else {
                     // 新規の下へ落ちる細かい破片
                     const angle = Math.random() * Math.PI * 2;
-                    const speed = Math.random() * 5 + 2; 
-                    this.vx = Math.cos(angle) * speed; 
+                    const speed = (Math.random() * 5 + 2) * 0.5;
+                    this.vx = Math.cos(angle) * speed;
                     this.vy = Math.sin(angle) * speed;
-                    this.decay = Math.random() * 0.05 + 0.02;
+                    this.decay = (Math.random() * 0.05 + 0.02) * 0.5;
                 }
-                
+
                 this.alpha = 1;
-                this.rotation = Math.random() * Math.PI * 2; 
-                this.rotationSpeed = (Math.random() - 0.5) * 0.5;
+                this.rotation = Math.random() * Math.PI * 2;
+                this.rotationSpeed = (Math.random() - 0.5) * 0.25;
                 this.shapeType = Math.random() > 0.5 ? 0 : 1;
             }
             update() {
-                this.vx *= CONFIG.drag; 
+                this.vx *= CONFIG.drag;
                 this.vy *= CONFIG.drag;
-                
+
                 if (this.type === 'blast') {
-                    this.vy -= CONFIG.gravity; 
+                    this.vy -= CONFIG.gravity;
                 } else {
-                    this.vy += CONFIG.gravity; 
+                    this.vy += CONFIG.gravity;
                 }
-                
-                this.x += this.vx; 
+
+                this.x += this.vx;
                 this.y += this.vy;
-                this.alpha -= this.decay; 
+                this.alpha -= this.decay;
                 this.rotation += this.rotationSpeed;
                 if (this.alpha <= 0) this.markedForDeletion = true;
             }
@@ -864,18 +958,18 @@
         function createExplosion(x, y, baseColor, isBoss = false) {
             sound.playExplosion();
             const count = isBoss ? CONFIG.particleCount * 4 : CONFIG.particleCount;
-            
+
             // 上へ
             for (let i = 0; i < count; i++) particles.push(new Particle(x, y, baseColor, 'blast'));
-            
+
             // 下へ
             const debrisCount = Math.floor(count * 0.8);
             for (let i = 0; i < debrisCount; i++) particles.push(new Particle(x, y, baseColor, 'debris'));
 
             // 火花（上へ）
             for (let i = 0; i < (isBoss ? 40 : 10); i++) {
-                 particles.push(new Particle(x, y, '#f1c40f', 'blast'));
-                 particles.push(new Particle(x, y, '#7f8c8d', 'blast'));
+                particles.push(new Particle(x, y, '#f1c40f', 'blast'));
+                particles.push(new Particle(x, y, '#7f8c8d', 'blast'));
             }
         }
 
@@ -886,13 +980,13 @@
                 if (practiceSettings.stage === 'road') currentBg = bgRoadCanvas;
                 else if (practiceSettings.stage === 'city') currentBg = bgCityCanvas;
                 else currentBg = bgDirtCanvas;
-            } 
+            }
             else {
                 if (stageLevel >= 4) currentBg = bgCityCanvas;
                 else if (stageLevel > 1) currentBg = bgRoadCanvas;
                 else currentBg = bgDirtCanvas;
             }
-            
+
             if (!currentBg) return;
 
             const pattern = ctx.createPattern(currentBg, 'repeat');
@@ -910,51 +1004,56 @@
 
         function spawnEnemies() {
             if (bossActive) return;
-            
+
             if (!isPracticeMode && score >= nextBossScore) {
                 boss = new Boss();
                 bossActive = true;
-                nextBossScore += CONFIG.bossScoreThreshold; 
+                nextBossScore += CONFIG.bossScoreThreshold;
                 return;
             }
 
             let currentSpawnRate = CONFIG.spawnRate;
             if (score > 1000) currentSpawnRate = 8;
             if (score > 3000) currentSpawnRate = 5;
-            
+
             if (frameCount % currentSpawnRate === 0) {
-                enemySpawnCounter++; 
+                enemySpawnCounter++;
                 let forceSpecial = false;
-                
+
                 if (isPracticeMode && practiceSettings.items) {
                     if (enemySpawnCounter % 200 === 0) forceSpecial = true;
-                } 
+                }
                 else if (!isPracticeMode) {
                     if (stageLevel >= 4 && enemySpawnCounter % 200 === 0) forceSpecial = true;
                 }
-                
+
                 enemies.push(new Enemy(forceSpecial));
             }
         }
 
         function gameOver() {
             gameRunning = false;
+            sound.stopBGM(); // BGM停止
             finalScoreDisplay.innerText = score;
             finalStageDisplay.innerText = isPracticeMode ? '-' : stageLevel;
             gameOverScreen.classList.remove('hidden');
             quitPracticeButton.classList.add('hidden');
         }
-        
+
         function togglePause() {
-            if (!gameRunning && !isPaused) return; 
+            if (!gameRunning && !isPaused) return;
             isPaused = !isPaused;
-            if (isPaused) pauseScreen.classList.remove('hidden');
+            if (isPaused) {
+                pauseScreen.classList.remove('hidden');
+                sound.stopBGM(); // ポーズ中は停止
+            }
             else {
                 pauseScreen.classList.add('hidden');
+                sound.playBGM(); // 再開
                 animate();
             }
         }
-        
+
         function updatePowerDisplay() {
             let val = player.powerLevel;
             if (Number.isInteger(val)) powerValueDisplay.innerText = val;
@@ -976,15 +1075,15 @@
             score = 0;
             scoreDisplay.innerText = score;
             frameCount = 0;
-            
+
             stageLevel = 1;
             enemyHpMultiplier = 1;
             enemySpawnCounter = 0;
-            
+
             player = new Player();
             updatePowerDisplay();
             updateStageDisplay();
-            
+
             bullets = [];
             enemies = [];
             particles = [];
@@ -992,22 +1091,24 @@
             boss = null;
             bossActive = false;
             nextBossScore = CONFIG.bossScoreThreshold;
-            
+
             gameRunning = true;
             isFiring = false;
             isPaused = false;
-            
+
+            sound.playBGM(); // BGM開始
+
             startScreen.classList.add('hidden');
             gameOverScreen.classList.add('hidden');
             pauseScreen.classList.add('hidden');
             practiceConfigScreen.classList.add('hidden');
-            
+
             if (isPracticeMode) {
                 quitPracticeButton.classList.remove('hidden');
             } else {
                 quitPracticeButton.classList.add('hidden');
             }
-            
+
             if (!bgDirtCanvas) resize();
             animate();
         }
@@ -1025,6 +1126,7 @@
         quitPracticeButton.addEventListener('click', () => {
             gameRunning = false;
             isPaused = false;
+            sound.stopBGM(); // BGM停止
             quitPracticeButton.classList.add('hidden');
             practiceConfigScreen.classList.remove('hidden');
         });
@@ -1082,7 +1184,7 @@
                     item.markedForDeletion = true;
                     sound.playPowerUp();
                     let powerChanged = false;
-                    
+
                     if (item.type === 'powerup') {
                         if (player.powerLevel < 3) { player.powerLevel = 1.5; powerChanged = true; }
                     } else if (item.type === 'clone') {
@@ -1123,7 +1225,7 @@
                     let bullet = bullets[j];
                     if (checkCollision(boss, bullet)) {
                         bullet.markedForDeletion = true;
-                        const isDead = boss.takeDamage(bullet.damage); 
+                        const isDead = boss.takeDamage(bullet.damage);
                         createExplosion(bullet.x, bullet.y - 10, '#f1c40f');
                         if (isDead) {
                             createExplosion(boss.x, boss.y, boss.color, true);
@@ -1132,10 +1234,10 @@
                             if (stageLevel === 2) items.push(new Item(boss.x, boss.y, 'powerup'));
                             stageLevel++;
                             updateStageDisplay();
-                            enemyHpMultiplier *= 2; 
+                            enemyHpMultiplier *= 2;
                             boss = null;
                             bossActive = false;
-                            break; 
+                            break;
                         }
                     }
                 }
@@ -1152,7 +1254,7 @@
                         player.cloneCount -= 2;
                         if (player.cloneCount <= 0) { player.cloneCount = 0; player.hasClones = false; }
                         createExplosion(enemy.x, enemy.y, enemy.color);
-                        enemy.markedForDeletion = true; 
+                        enemy.markedForDeletion = true;
                     } else {
                         createExplosion(player.x, player.y, player.color);
                         createExplosion(enemy.x, enemy.y, enemy.color);
@@ -1190,4 +1292,5 @@
         resize();
     </script>
 </body>
+
 </html>
